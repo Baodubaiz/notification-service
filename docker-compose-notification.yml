@@ -1,0 +1,21 @@
+services:
+  notification-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${DOCKER_IMAGE:-datviet-notification:local}
+    container_name: dv-notification
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - SPRING_PROFILES_ACTIVE=${SPRING_PROFILES_ACTIVE:-dev}
+    networks:
+      - datviet-net
+
+networks:
+  datviet-net:
+    external: true
